@@ -1,42 +1,33 @@
-# sv
+# facebook-clone
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+A learning-project Facebook clone: SvelteKit + Tailwind frontend, PocketBase backend.
 
-## Creating a project
+## Run locally
 
-If you're seeing this, you've probably already done this step. Congrats!
+1. Backend (see `pocketbase/README.md` to download the binary):
+   ```bash
+   cd pocketbase && ./pocketbase serve
+   ```
+   Create the first superuser at http://127.0.0.1:8090/_/ , then seed sample users:
+   ```bash
+   npm run seed
+   ```
 
-```sh
-# create a new project
-npx sv create my-app
+2. Frontend:
+   ```bash
+   npm install
+   npm run dev
+   ```
+   App: http://localhost:5173
+
+## Tests
+
+```bash
+npm run test:unit   # vitest
+npm run test:e2e    # playwright (requires PocketBase running)
 ```
 
-To recreate this project with the same configuration:
+## Docs
 
-```sh
-# recreate this project
-npx sv@0.16.1 create --template minimal --types jsdoc --install npm .
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+- Design spec: `docs/superpowers/specs/2026-06-14-facebook-clone-pocketbase-design.md`
+- Plans: `docs/superpowers/plans/`
