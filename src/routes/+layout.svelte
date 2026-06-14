@@ -6,7 +6,20 @@
 
 	let { children } = $props();
 
+	const PUBLIC_ROUTES = ["/login", "/signup"];
 	let isAuthPage = $derived($page.url.pathname === "/login" || $page.url.pathname === "/signup");
+
+	// Client-side auth guard for initial page load (reroute only handles client navigations)
+	$effect(() => {
+		const authed = $currentUser !== null;
+		const currentPath = $page.url.pathname;
+		const isPublic = PUBLIC_ROUTES.includes(currentPath);
+		if (!authed && !isPublic) {
+			goto("/login");
+		} else if (authed && isPublic) {
+			goto("/");
+		}
+	});
 
 	async function handleLogout() {
 		logout();

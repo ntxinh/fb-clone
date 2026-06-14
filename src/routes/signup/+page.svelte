@@ -3,15 +3,16 @@
   import { pb } from "$lib/pocketbase.js";
   import { validateSignup } from "$lib/validators.js";
 
-  let username = "";
-  let email = "";
-  let password = "";
-  let passwordConfirm = "";
-  let errors = {};
-  let serverError = "";
-  let submitting = false;
+  let username = $state("");
+  let email = $state("");
+  let password = $state("");
+  let passwordConfirm = $state("");
+  let errors = $state({});
+  let serverError = $state("");
+  let submitting = $state(false);
 
-  async function handleSubmit() {
+  async function handleSubmit(event) {
+    event.preventDefault();
     serverError = "";
     errors = validateSignup({ username, email, password, passwordConfirm });
     if (Object.keys(errors).length > 0) return;
@@ -43,7 +44,7 @@
     <p class="mb-3 rounded bg-red-50 p-2 text-sm text-red-700" data-testid="server-error">{serverError}</p>
   {/if}
 
-  <form on:submit|preventDefault={handleSubmit} class="space-y-3">
+  <form onsubmit={handleSubmit} class="space-y-3">
     <div>
       <input class="w-full rounded border border-gray-300 p-2" placeholder="Username" bind:value={username} data-testid="username" />
       {#if errors.username}<p class="text-sm text-red-600">{errors.username}</p>{/if}
